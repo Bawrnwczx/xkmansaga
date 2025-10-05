@@ -1,0 +1,188 @@
+/* GENERAL */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #f9f9f9;
+  color: #333;
+  scroll-behavior: smooth;
+}
+
+h1, h2, h3 {
+  margin: 0 0 10px 0;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+/* HERO SECTION */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(135deg, #4a90e2, #50e3c2);
+  color: #fff;
+  padding: 20px;
+  position: relative;
+}
+
+.hero-content h1 { font-size: 48px; margin-bottom: 10px; }
+.hero-content .sub { font-size: 20px; margin-bottom: 10px; }
+.hero-content .desc { font-size: 18px; max-width: 600px; margin-bottom: 20px; }
+
+.hero button {
+  padding: 12px 25px;
+  border: none;
+  background-color: #fff;
+  color: #4a90e2;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+.hero button:hover { background-color: #f0f0f0; transform: scale(1.05); }
+
+.scroll-indicator {
+  margin-top: 20px;
+  font-size: 24px;
+  color: #fff;
+  animation: bounce 2s infinite;
+}
+@keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(15px);} }
+
+/* ABOUT */
+.about {
+  padding: 60px 20px;
+  background: #fff;
+  border-radius: 10px;
+  max-width: 1000px;
+  margin: 40px auto;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+/* INFO CARDS */
+.info-cards {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 30px;
+}
+.card {
+  background: #f5f5f5;
+  padding: 20px;
+  border-radius: 10px;
+  min-width: 150px;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+
+/* FOTO MELAYANG */
+.floating-photos {
+  position: relative;
+  height: 100px;
+  margin-bottom: 20px;
+}
+.floating-photos img {
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  position: absolute;
+  animation: float 4s ease-in-out infinite alternate;
+  border: 2px solid #4a90e2;
+}
+.floating-photos img:nth-child(1){left:0; animation-delay:0s;}
+.floating-photos img:nth-child(2){left:50px; animation-delay:1s;}
+.floating-photos img:nth-child(3){left:100px; animation-delay:2s;}
+@keyframes float{0%{transform:translateY(0);}50%{transform:translateY(-15px);}100%{transform:translateY(0);}}
+
+/* SEMBOYAN */
+.motto {
+  padding: 60px 20px;
+  text-align: center;
+  background: #eaf4fc;
+  color: #333;
+  border-radius: 10px;
+  margin: 40px auto;
+  max-width: 800px;
+  font-style: italic;
+}
+
+/* SOCIALS */
+.socials { padding: 60px 20px; text-align: center; }
+.social-links a {
+  margin: 0 10px;
+  text-decoration: none;
+  font-size: 20px;
+  transition: 0.3s ease;
+  padding: 8px 12px;
+  border-radius: 5px;
+  color: #fff;
+}
+.social-links a.ig { background-color: #e1306c; }
+.social-links a.tt { background-color: #69c9d0; }
+.social-links a:hover { opacity:0.85; transform: scale(1.05); }
+
+/* E-LEARNING */
+.elearning {
+  text-align: center;
+  margin: 60px 20px;
+  padding: 30px;
+  background: #f0f8ff;
+  border-radius: 10px;
+  max-width: 800px;
+  margin-left:auto; margin-right:auto;
+}
+.elearning h2 { font-size:28px; color:#4a90e2; margin-bottom:10px; }
+.elearning p { color:#333; margin-bottom:20px; }
+.btn-elearning {
+  text-decoration:none;
+  color:#fff;
+  background-color:#4a90e2;
+  padding:12px 25px;
+  border-radius:8px;
+  font-weight:bold;
+  transition:0.3s ease;
+}
+.btn-elearning:hover { background-color:#357abd; transform:scale(1.05); }
+
+/* FOOTER */
+footer {
+  text-align:center;
+  padding:30px 20px;
+  background:#f1f1f1;
+  color:#555;
+  border-top:1px solid #ddd;
+}
+
+/* LOGO MUSIK */
+.music-logo {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  font-size: 28px;
+  background: #4a90e2;
+  color: #fff;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  transition: transform 0.3s, background 0.3s;
+  z-index: 1000;
+}
+.music-logo:hover {
+  transform: scale(1.2);
+  background: #357abd;
+}
+
+/* ANIMASI FADE IN */
+.fade-in { opacity: 0; transform: translateY(20px); transition:1s ease; }
+.show { opacity:1; transform:translateY(0); }
+.slide-up { opacity:0; transform:translateY(20px); transition:1s ease; }
+.slide-up.show { opacity:1; transform:translateY(0); }

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Kelas X K Mansaga</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- MUSIK LATAR -->
+  <audio id="bg-music" loop autoplay>
+    <source src="sound.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- TOMBOL LOGO MUSIK -->
+  <div id="music-control" onclick="toggleMusic()" class="music-logo">🎵</div>
+
+  <!-- HERO SECTION -->
+  <section id="hero" class="hero">
+    <div class="hero-content">
+      <h1>X K Mansaga</h1>
+      <p class="sub">Profil Kelas 2025</p>
+      <p class="desc">Kelas solid, kreatif, dan sedikit nyeleneh tapi penuh prestasi 😎</p>
+      <button onclick="scrollToNext()">Lihat Lebih Lanjut</button>
+    </div>
+    <div class="scroll-indicator">⬇️</div>
+  </section>
+
+  <!-- ABOUT / RINCIAN KELAS -->
+  <section id="about" class="about fade-in">
+    <h2>Tentang Kelas Kami</h2>
+    <p>
+      Kami adalah kelas X K Mansaga — keluarga kecil penuh tawa, kerja keras, dan bug yang datang tanpa diundang 😂.
+      Di sini, kami belajar tentang kehidupan, persahabatan, dan semangat pantang menyerah!
+    </p>
+
+    <!-- FOTO MELAYANG DI PINGGIR JUMLAH SISWA -->
+    <div class="floating-photos">
+      <img src="foto1.jpg" alt="Foto 1">
+      <img src="foto2.jpg" alt="Foto 2">
+      <img src="foto3.jpg" alt="Foto 3">
+    </div>
+
+    <div class="info-cards">
+      <div class="card slide-up">
+        <h3>Jumlah Siswa</h3>
+        <p>34 Orang</p>
+      </div>
+      <div class="card slide-up">
+        <h3>Wali Kelas</h3>
+        <p>-</p>
+      </div>
+      <div class="card slide-up">
+        <h3>Jurusan</h3>
+        <p>Multimedia/Tata boga</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEMBOYAN -->
+  <section id="motto" class="motto fade-in">
+    <h2>Semboyan Kelas</h2>
+    <blockquote>
+      “Serius kalau perlu, ngelawak kalau bosan, tapi tetap satu jua”
+    </blockquote>
+  </section>
+
+  <!-- MEDIA SOSIAL -->
+  <section id="socials" class="socials fade-in">
+    <h2>Ikuti Kami!</h2>
+    <div class="social-links">
+      <a href="https://www.instagram.com/kelasrpl1" target="_blank" class="ig">📸 Instagram</a>
+      <a href="https://www.tiktok.com/@kelasrpl1" target="_blank" class="tt">🎵 TikTok</a>
+    </div>
+  </section>
+
+  <!-- E-LEARNING -->
+  <section id="elearning" class="elearning fade-in">
+    <h2>E-Learning Mansaga</h2>
+    <p>Akses pembelajaran online kami di sini:</p>
+    <a href="https://mansaga.sch.id" target="_blank" class="btn-elearning">Masuk ke E-Learning</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 XII RPL 1 | Dibuat dengan canda, tawa, dan kopi ☕</p>
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+    // Scroll ke section berikutnya
+    function scrollToNext() {
+      document.getElementById("about").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // Animasi saat scroll
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    });
+    document.querySelectorAll('.fade-in, .slide-up').forEach(el => observer.observe(el));
+
+    // Kontrol musik
+    const music = document.getElementById('bg-music');
+    const control = document.getElementById('music-control');
+    let isPlaying = true;
+
+    function toggleMusic() {
+      if (isPlaying) {
+        music.pause();
+        control.textContent = "🔇";
+      } else {
+        music.play();
+        control.textContent = "🎵";
+      }
+      isPlaying = !isPlaying;
+    }
+
+    // Autoplay fix
+    document.addEventListener("click", () => { music.play().catch(() => {}); }, { once: true });
+  </script>
+
+</body>
+</html>
